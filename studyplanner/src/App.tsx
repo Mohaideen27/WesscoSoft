@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from "react";
 import Header from "./components/Header";
+import Dashboard from "./components/Dashboard";
+import Progress from "./components/Progress";
+import SubjectManagement from "./components/SubjectManagement";
+import Tasks from "./components/Tasks";
+
 import { getSubjects, getTasks } from "./api";
 interface Subject {
   id: string | number;
@@ -48,6 +53,19 @@ const App = () => {
             {error}
           </div>
         )}
+          <section>
+            <Dashboard />
+          </section>
+          <section>
+            <Progress />
+          </section>
+          <section>
+            <SubjectManagement />
+          </section>
+          <section>
+            <Tasks />
+          </section>
+
       </main>
     </div>
   );
