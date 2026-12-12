@@ -9,16 +9,16 @@ import { getSubjects, getTasks } from "./api";
 import type { Subject, Task } from "./types";
 const App = () => {
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  // const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
 
   const [error, setError] = useState("");
   const loadData = async (): Promise<void> => {
     try {
       setError("");
       const subjectData: Subject[] = await getSubjects();
-      // const taskData: Task[] = await getTasks();
+      const taskData: Task[] = await getTasks();
       setSubjects(subjectData);
-      // setTasks(taskData);
+      setTasks(taskData);
     } catch {
       setError("Cannot connect to backend. Please start JSON Server");
     }
@@ -45,7 +45,7 @@ const App = () => {
           <SubjectManagement subjects={subjects} onRefresh={loadData} />
         </section>
         <section>
-          <Tasks />
+          <Tasks subjects={subjects} tasks={tasks} onRefresh={loadData} />
         </section>
       </main>
     </div>
