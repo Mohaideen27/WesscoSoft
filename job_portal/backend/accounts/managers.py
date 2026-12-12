@@ -8,6 +8,9 @@ class UserManager(BaseUserManager):
         if not email:
             raise ValueError("Email is required")
 
+        if not password:
+            raise ValueError("Password is required")
+
         email = self.normalize_email(email)
 
         user = self.model(
