@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Dashboard from "./components/Dashboard";
 import Progress from "./components/Progress";
@@ -6,37 +6,19 @@ import SubjectManagement from "./components/SubjectManagement";
 import Tasks from "./components/Tasks";
 
 import { getSubjects, getTasks } from "./api";
-interface Subject {
-  id: string | number;
-  name: string;
-  color?: string;
-}
-
-type Priority = "Low" | "Medium" | "High";
-type Status = "Pending" | "Completed";
-
-interface Task {
-  id: string | number;
-  title: string;
-  subjectId: string | number;
-  dueDate: string;
-  priority: Priority;
-  status: Status;
-  estimatedMinutes: number;
-}
-
+import type { Subject, Task } from "./types";
 const App = () => {
   const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [tasks, setTasks] = useState<Task[]>([]);
+  // const [tasks, setTasks] = useState<Task[]>([]);
 
   const [error, setError] = useState("");
   const loadData = async (): Promise<void> => {
     try {
       setError("");
       const subjectData: Subject[] = await getSubjects();
-      const taskData: Task[] = await getTasks();
+      // const taskData: Task[] = await getTasks();
       setSubjects(subjectData);
-      setTasks(taskData);
+      // setTasks(taskData);
     } catch {
       setError("Cannot connect to backend. Please start JSON Server");
     }
@@ -53,19 +35,18 @@ const App = () => {
             {error}
           </div>
         )}
-          <section>
-            <Dashboard />
-          </section>
-          <section>
-            <Progress />
-          </section>
-          <section>
-            <SubjectManagement />
-          </section>
-          <section>
-            <Tasks />
-          </section>
-
+        <section>
+          <Dashboard />
+        </section>
+        <section>
+          <Progress />
+        </section>
+        <section>
+          <SubjectManagement subjects={subjects} onRefresh={loadData} />
+        </section>
+        <section>
+          <Tasks />
+        </section>
       </main>
     </div>
   );
