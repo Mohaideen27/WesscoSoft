@@ -143,7 +143,7 @@ function App() {
       alert("Unable to save subject.");
     }
   };
-
+  
   const handleEditSubject = (subject: Subject): void => {
     setSubjectName(subject.name);
     setEditingSubjectId(subject.id);

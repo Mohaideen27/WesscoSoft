@@ -1,37 +1,108 @@
 import type { Subject, Task, Priority } from "../types";
 import { addTask } from "../api";
-import { smallButton, dangerButton, secondaryButton } from "../styles/style";
-
+import {
+  smallButton,
+  dangerButton,
+  secondaryButton,
+  inputClass,
+} from "../styles/style";
+import { useState } from "react";
+const getPriorityClass = (value: Priority): string => {
+  switch (value) {
+    case "High":
+      return "bg-red-100 text-red-700";
+    case "Medium":
+      return "bg-amber-100 text-amber-700";
+    case "Low":
+      return "bg-green-100 text-green-700";
+  }
+};
 interface Props {
   subjects: Subject[];
   tasks: Task[];
   onRefresh: () => Promise<void>;
 }
 const Tasks = ({ subjects, tasks, onRefresh }: Props) => {
+  const [search, setSearch] = useState("");
+  const [filterSubject, setfilterSubject] = useState("All");
+  const [filterStatus, setfilterStatus] = useState("All");
+  const [filterPriority, setfilterPriority] = useState("All");
+
   const getSubjectName = (id: string | number) => {
     const subject = subjects.find((item) => String(item.id) === String(id));
     return subject ? subject.name : "Unknown Subject";
   };
+  const searchTerm = (search || "").toLowerCase();
 
-  const getPriorityClass = (value: Priority): string => {
-    switch (value) {
-      case "High":
-        return "bg-red-100 text-red-700";
-      case "Medium":
-        return "bg-amber-100 text-amber-700";
-      case "Low":
-        return "bg-green-100 text-green-700";
-    }
-  };
+  const filteredTasks = tasks
+    .filter((task) => {
+      const matchesSearch = (task.title || "")
+        .toLowerCase()
+        .includes(searchTerm);
+
+      const matchesSubject =
+        filterSubject === "All" || String(task.subjectId) === filterSubject;
+
+      const matchesStatus =
+        filterStatus === "All" || task.status === filterStatus;
+
+      const matchesPriority =
+        filterPriority === "All" || task.priority === filterPriority;
+
+      return (
+        matchesSearch && matchesSubject && matchesStatus && matchesPriority
+      );
+    })
+    .sort((a, b) => (a.dueDate || "").localeCompare(b.dueDate || ""));
+
   return (
     <>
       <div>
         <h2>My Study Tasks</h2>
         <p>Manage and track your study activities</p>
       </div>
-      <div>Filter</div>
+      <div>
+        <input
+          type="text"
+          placeholder="Search tasks"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          className={`${inputClass}`}
+        />
+        <select
+          value={filterSubject}
+          onChange={(event) => setfilterSubject(event.target.value)}
+          className={inputClass}
+        >
+          <option value="All">All Subjects</option>
+          {subjects.map((subject) => (
+            <option key={subject.id} value={subject.id}>
+              {subject.name}
+            </option>
+          ))}
+        </select>
+        <select
+          value={filterStatus}
+          onChange={(event) => setfilterStatus(event.target.value)}
+          className={inputClass}
+        >
+          <option value="All">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <select
+          value={filterPriority}
+          onChange={(event) => setfilterPriority(event.target.value)}
+          className={inputClass}
+        >
+          <option value="All">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
       <div className="space-y-4">
-        {tasks.map((task) => (
+        {filteredTasks.map((task) => (
           <div
             key={task.id}
             className="flex flex-col gap-5 rounded-xl border border-gray-100 bg-gray-50 p-5 transition hover:border-indigo-200 sm:flex-row sm:items-center sm:justify-between"
@@ -80,7 +151,7 @@ const Tasks = ({ subjects, tasks, onRefresh }: Props) => {
           </div>
         ))}
       </div>
-      {tasks.length === 0 && (
+      {filteredTasks.length === 0 && (
         <div>
           <p>No task found</p>
         </div>

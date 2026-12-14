@@ -36,12 +36,6 @@ const App = () => {
           </div>
         )}
         <section>
-          <Dashboard />
-        </section>
-        <section>
-          <Progress />
-        </section>
-        <section>
           <SubjectManagement subjects={subjects} onRefresh={loadData} />
         </section>
         <section>
