@@ -1,0 +1,55 @@
+{
+  "subjects": [
+    {
+      "subject": "History",
+      "id": "AaYJwm3Vn2w"
+    },
+    {
+      "subject": "Politics",
+      "id": "UjjWHssFtUU"
+    },
+    {
+      "subject": "Economics",
+      "id": "PZqpW_JKa28"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "Indus valley civilisation",
+      "subjectId": "",
+      "priority": "Low",
+      "id": "4BFexQqmiw8"
+    },
+    {
+      "task": "Indus valley civilisation",
+      "subjectId": "",
+      "priority": "Low",
+      "id": "rAEKIwx-eBc"
+    },
+    {
+      "task": "Indus valley civilisation",
+      "subjectId": "",
+      "priority": "Low",
+      "id": "h2_y0f6p2zs"
+    },
+    {
+      "task": "Indus valley civilisation",
+      "subjectId": "",
+      "priority": "Low",
+      "id": "QOaUp-UYLL8"
+    },
+    {
+      "task": "Indus value civilization",
+      "subjectId": "",
+      "priority": "Low",
+      "id": "4-6UNAaaiQc"
+    },
+    {
+      "task": "Indus value civilization",
+      "subjectId": "",
+      "priority": "Low",
+      "id": "y2BBdhUZPwo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
