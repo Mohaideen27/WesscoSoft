@@ -9,30 +9,43 @@ interface SubjectProps {
 }
 const Subject = ({ subjectData, onRefresh }: SubjectProps) => {
   const [subjectName, setSubjectName] = useState("");
-  const [editID, setEditID] = useState<string | number | null>("");
+  const [editID, setEditID] = useState<string | number | null>(null);
+
+  const resetForm = () => {
+    setEditID(null);
+    setSubjectName("");
+  };
+
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const subject = subjectName.trim();
     if (!subject) {
-      setEditID(null);
+      alert("Please enter a subject");
       return;
     }
     try {
-      if (!editID) {
+      if (editID === null) {
         await addSubject({ subject });
       } else {
         await updateSubject(editID, { subject });
       }
       await onRefresh();
-      setEditID(null);
-      setSubjectName("");
+      resetForm();
     } catch {
-      alert("Unable to add the subject");
+      alert(
+        editID === null
+          ? "Unable to add the subject"
+          : "Unable to update the subject",
+      );
     }
   };
+
   const handleDelete = async (id: string | number) => {
     try {
       await deleteSubject(id);
+      if (editID === id) {
+        resetForm();
+      }
       await onRefresh();
     } catch {
       alert("Unable to delete");
@@ -49,7 +62,14 @@ const Subject = ({ subjectData, onRefresh }: SubjectProps) => {
           onChange={(e) => setSubjectName(e.target.value)}
           placeholder="Enter the Subject"
         />
-        <button type="submit">{!editID ? "Add Subject" : "Update"}</button>
+        <button type="submit">
+          {editID === null ? "Add Subject" : "Update"}
+        </button>
+        {editID !== null && (
+          <button type="button" onClick={resetForm}>
+            Cancel
+          </button>
+        )}
       </form>
       <div>
         {subjectData.map((subject) => (

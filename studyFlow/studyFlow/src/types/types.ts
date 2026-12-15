@@ -9,4 +9,5 @@ export interface Task {
   task: string;
   subjectId: string | number;
   priority: Priority;
+  status: Status;
 }

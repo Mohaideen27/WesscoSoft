@@ -5,23 +5,44 @@ import type { SubjectType, Task } from "./types/types";
 
 import { getSubject, getTask } from "./api";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
 const App = () => {
   const [subjectData, setSubjectData] = useState<SubjectType[]>([]);
   const [taskData, setTaskData] = useState<Task[]>([]);
-  const loadData = async () => {
+
+  const loadData = useCallback(async () => {
     try {
-      const data: SubjectType[] = await getSubject();
-      const task: Task[] = await getTask();
+      const [data, task] = await Promise.all([getSubject(), getTask()]);
       setTaskData(task);
       setSubjectData(data);
     } catch {
-      alert("connect to the database");
+      alert("Connect to the database");
     }
-  };
+  }, []);
 
   useEffect(() => {
-    loadData();
+    let ignore = false;
+
+    const fetchInitialData = async () => {
+      try {
+        const [data, task] = await Promise.all([getSubject(), getTask()]);
+        if (!ignore) {
+          setTaskData(task);
+          setSubjectData(data);
+        }
+      } catch {
+        if (!ignore) {
+          alert("Connect to the database");
+        }
+      }
+    };
+
+    void fetchInitialData();
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   return (

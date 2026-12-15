@@ -15,40 +15,18 @@
   ],
   "tasks": [
     {
-      "task": "Indus valley civilisation",
-      "subjectId": "",
-      "priority": "Low",
-      "id": "4BFexQqmiw8"
+      "task": "Indus Valley civilization",
+      "subjectId": "AaYJwm3Vn2w",
+      "priority": "High",
+      "status": "Pending",
+      "id": "4-lMbRG7ppw"
     },
     {
-      "task": "Indus valley civilisation",
-      "subjectId": "",
-      "priority": "Low",
-      "id": "rAEKIwx-eBc"
-    },
-    {
-      "task": "Indus valley civilisation",
-      "subjectId": "",
-      "priority": "Low",
-      "id": "h2_y0f6p2zs"
-    },
-    {
-      "task": "Indus valley civilisation",
-      "subjectId": "",
-      "priority": "Low",
-      "id": "QOaUp-UYLL8"
-    },
-    {
-      "task": "Indus value civilization",
-      "subjectId": "",
-      "priority": "Low",
-      "id": "4-6UNAaaiQc"
-    },
-    {
-      "task": "Indus value civilization",
-      "subjectId": "",
-      "priority": "Low",
-      "id": "y2BBdhUZPwo"
+      "task": "Fundamental Rights",
+      "subjectId": "UjjWHssFtUU",
+      "priority": "High",
+      "status": "Pending",
+      "id": "1m32GCpO1qQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

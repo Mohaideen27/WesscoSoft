@@ -43,3 +43,15 @@ export const getTask = async (): Promise<Task[]> => {
   const response = await axios.get<Task[]>(`${BASE_API_URL}/tasks`);
   return response.data;
 };
+
+export const deleteTask = async (id: string | number): Promise<void> => {
+  await axios.delete<Task>(`${BASE_API_URL}/tasks/${id}`);
+};
+
+export const editTask = async (
+  id: number | string,
+  data: Partial<Task>,
+): Promise<Task> => {
+  const response = await axios.patch<Task>(`${BASE_API_URL}/tasks/${id}`, data);
+  return response.data;
+};
