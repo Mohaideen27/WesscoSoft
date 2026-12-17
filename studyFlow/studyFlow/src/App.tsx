@@ -51,7 +51,11 @@ const App = () => {
         <h1>Study flow</h1>
       </header>
       <Subject subjectData={subjectData} onRefresh={loadData} />
-      <Tasks subjectData={subjectData} taskData={taskData} onRefresh={loadData} />
+      <Tasks
+        subjectData={subjectData}
+        taskData={taskData}
+        onRefresh={loadData}
+      />
     </div>
   );
 };

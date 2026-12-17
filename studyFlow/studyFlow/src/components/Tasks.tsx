@@ -129,7 +129,6 @@ const Tasks = ({ subjectData, taskData, onRefresh }: TaskProps) => {
               <input
                 type="checkbox"
                 checked={isCompleted}
-                aria-label={`Mark ${item.task} as ${isCompleted ? "pending" : "completed"}`}
                 onChange={() => handleToggleComplete(item)}
               />
               <span
@@ -140,7 +139,7 @@ const Tasks = ({ subjectData, taskData, onRefresh }: TaskProps) => {
               >
                 {item.task}
               </span>
-              {subjectName && <span>({subjectName})</span>}
+              {subjectName && <span>{subjectName}</span>}
               <span>{item.priority}</span>
               <span>{item.status ?? "Pending"}</span>
               <button
