@@ -4,12 +4,12 @@ export interface Topic {
   name: string;
 }
 
-export interface CreateTaskInput {
+export interface CreateTopicInput {
   subjectId: number;
   name: string;
 }
 
-export interface UpdateTaskInput {
+export interface UpdateTopicInput {
   id: number;
   subjectId: number;
   name: string;
